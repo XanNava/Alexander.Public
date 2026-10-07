@@ -1,0 +1,15 @@
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\bin\Debug\net8.0\Alexander.Service.deps.json
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\bin\Debug\net8.0\Alexander.Service.dll
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\bin\Debug\net8.0\Alexander.Service.pdb
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\bin\Debug\net8.0\Alexander.Shared.dll
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\bin\Debug\net8.0\Alexander.Shared.pdb
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\Alexander.Service.csproj.AssemblyReference.cache
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\Alexander.Service.GeneratedMSBuildEditorConfig.editorconfig
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\Alexander.Service.AssemblyInfoInputs.cache
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\Alexander.Service.AssemblyInfo.cs
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\Alexander.Service.csproj.CoreCompileInputs.cache
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\Alexande.43A79FB0.Up2Date
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\Alexander.Service.dll
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\refint\Alexander.Service.dll
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\Alexander.Service.pdb
+C:\(Code)\(Proj)\Alexander\Alexander.Prototype\Alexander\Services\obj\Debug\net8.0\ref\Alexander.Service.dll
