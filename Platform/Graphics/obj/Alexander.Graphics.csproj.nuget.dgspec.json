@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj": {}
+    "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj": {}
   },
   "projects": {
-    "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj": {
+    "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj",
+        "projectUniqueName": "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj",
         "projectName": "Alexander.Graphics",
-        "projectPath": "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj",
+        "projectPath": "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj",
         "packagesPath": "C:\\Users\\owner\\.nuget\\packages\\",
-        "outputPath": "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Graphics\\obj\\",
+        "outputPath": "C:\\(Code)\\(Proj)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
