@@ -27,6 +27,7 @@ service. Core loads it and each service plugs itself in through one DI extension
 | `Connections\` | `Services.Connections` | none: calls | `AddAlexanderConnections` | the secret vault, local router adapters, connection health, the page reader's receiver |
 | `Desktop\` | `Services.Desktop` | none | `AddAlexanderDesktop` | the applications that have a window now (Windows) |
 | `Nightreign\` | `Services.Nightreign` | `/game` | `AddAlexanderNightreign` | watches a game for events through small squares of its picture (Windows) |
+| `PackageScan\` | `Services.PackageScan` | `/package` | `AddAlexanderPackageScan` | scans a panel package (rules and AI) before the GUI will build it |
 
 ## How a service plugs in
 
@@ -112,7 +113,8 @@ shows. The `db.*` calls are in `Core.DatabaseCalls.cs`; `ARCHITECTURE.md` sectio
 Everything the Services panel needs from outside the GUI. **Nothing secret is ever written under a repo**: tokens, bank data
 and account numbers live in `%AppData%\Alexander\connections\`, one DPAPI-protected file per secret (`ConnectionVault`).
 Also here: the local router adapters (`ILocalRouter`; only local addresses are accepted), connection health (`net.check`),
-and the receiver for the Chrome page reader (`PageDataReceiver`: off until a token exists, `127.0.0.1` only, a whitelist
+and the receiver for the Chrome page reader (`PageDataReceiver`: off until a token exists, `127.0.0.1` only, on a port of its own
+behind the `PagePort` front door of `Shared.Router` so several Alexander can run, a whitelist
 per page profile, scrubbed text, an expiry). The full rules are in `ARCHITECTURE.md` section 4.2.
 
 ## Desktop (`Desktop\`)
@@ -131,6 +133,20 @@ section 6.4.
 
 **Don't build or test this while the game is running** unless at idle priority and with one build node
 (`-m:1 -nodeReuse:false`): a compile takes the game's frames.
+
+## Package scan (`PackageScan\`)
+
+`/package scan|install|trust|list|remove --path=<package folder>`. The GUI builds and loads a panel package only when
+`trust.json` in the registration folder (`%AppData%\Alexander\packages`) lists its folder as trusted, or holds an approval
+whose fingerprint matches the files (`Alexander.Gui\Gui.PackageTrust.cs`: a copy of the listing and fingerprint in
+`PackageScan.Files.cs` - change both).
+
+- `install` runs the rules (`PackageScan.Rules.cs`), then sends the source to the default AI client (it costs money). A
+  compiled file, a build step that runs things, or a `malicious` or unreadable verdict is refused. Warnings (NuGet
+  packages, scripts, a `suspicious` verdict) need `--accept-risk`.
+- What was at the first GUI start with this check is trusted. Your own new package: `/package trust --path=... --confirm`.
+- Limits: an AI can miss things; `.panels` registrations (a whole panels project) are not scanned; a `.xaml` edited after
+  approval reloads before the package is next checked. It is a first screen, not signing or a sandbox.
 
 ## Adding a service
 

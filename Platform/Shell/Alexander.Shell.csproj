@@ -22,4 +22,8 @@
 	     runtime via reflection (see CoreHost.cs). Only Contracts, which
 	     both sides share, is referenced directly. -->
 
+	<!-- Release-only decoy code + obfuscation of this project's own output; a no-op for Debug.
+	     See Alexander.Private\Obfuscation\README.md. Absent entirely if that private project isn't checked out. -->
+	<Import Project="..\..\..\Alexander.Private\Obfuscation\Obfuscate.targets" Condition="Exists('..\..\..\Alexander.Private\Obfuscation\Obfuscate.targets')" />
+
 </Project>

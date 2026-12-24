@@ -44,7 +44,9 @@ Core changes, and either runs a console prompt or, with `--host`, talks to the G
    (`Platform\Core\Alexander.Core.csproj`) and the built assembly
    (`Platform\Core\bin\<Debug|Release>\net8.0\Alexander.Core.dll`). Debug or Release follows how the Shell itself was
    built: they must match.
-2. In console mode, if the assembly isn't there it runs `dotnet build` on Core first. Host mode builds Core at start too.
+2. In console mode, if the assembly isn't there it runs `dotnet build` on Core first. Host mode builds Core at start too,
+   unless the GUI says another command window's Shell has just built it (`ALEXANDER_CORE_BUILT=1`, set when several start
+   together); it then loads that build.
    `/rebuild --confirm` does the same and swaps. Every build holds `CoreBuildLock`, so Shells in separate command windows
    take turns.
 3. `CoreHost.LoadAsync` reads `Alexander.Core.dll` (and its `.pdb`) into memory and loads it from the stream into a new
@@ -90,3 +92,10 @@ nothing is running and restarts every Shell.
 The comment in `Alexander.Shell.csproj` and a comment in `Program.cs` say the Shell deliberately has no reference to Core.
 The project file does reference Core (with Graphics and Hosting). The PowerShell hand-off above and the Shell's
 `deps.json` rely on that, so the comments are the part that is out of date.
+
+Before a Core context is unloaded the Shell clears what System.Text.Json remembers about types (`CoreHost.ForgetSerializedTypes`):
+one Core type serialized with no options would otherwise keep that Core, and every one after it, in memory. It uses the
+runtime's hot reload handler, which is not public; the check below is what notices if that stops working.
+
+With `ALEXANDER_LEAK_CHECK=1` the Shell says on stderr, at each Core swap and at exit, how many earlier Cores are still
+in memory (`LEAK-CHECK: ...`, for the engine check of `Alexander.Panels.Test`).

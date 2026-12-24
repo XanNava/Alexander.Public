@@ -12,6 +12,9 @@ internal sealed class GameEventViewProvider(IGameEvents events, IRecordingEncode
 		new(ViewId, "Game events", "Elden Ring Nightreign: the squares being read and the events they're watched for.", 0xE7FC, ViewGroup.Application)   // a game controller, grey
 	];
 
+	public IReadOnlyList<ServiceViewSettings> ViewSettings =>
+		[new(ViewId, SquareSettings.PageFor(events.Store.Load().Process), SquareSettings.Key)];
+
 	public ServiceView CreateView(string id, IViewHost host) {
 		return id == ViewId
 			? new GameEventView(events, encoder, host)

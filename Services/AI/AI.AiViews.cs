@@ -16,6 +16,9 @@ internal sealed class AiViewProvider(AiPricing pricing, IAiClientStore clients) 
 		.Select(view => new ServiceViewInfo(view.Id, view.Title, "What it has cost, against your AI budget, live.", 0xE9D2, ViewGroup.Automation))   // a chart, in AI's purple
 		.ToList();
 
+	public IReadOnlyList<ServiceViewSettings> ViewSettings =>
+		[.. Usage.Select(view => new ServiceViewSettings(view.Id, AiUsageView.Settings, view.Id))];
+
 	public ServiceView CreateView(string id, IViewHost host) {
 		foreach (var view in Usage) {
 			if (view.Id == id) {
@@ -52,7 +55,7 @@ internal sealed class AiUsageView : ServiceView {
 	private const string FullLayout = "full";
 	private const string ChartLayout = "chart";
 
-	private static readonly ViewSettingsPage Settings = new(
+	internal static readonly ViewSettingsPage Settings = new(
 		"Usage window settings",
 		ViewIcon.Gear,
 		[

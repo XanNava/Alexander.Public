@@ -30,7 +30,7 @@ The protocol messages that carry all this (`openView`, `frame`, `viewInput`, ...
 | `Graphics.IGraphics.cs` | `IGraphics`: `Clear`, `FillRect`, `DrawRect`, `DrawLine`, `FillEllipse`, `DrawEllipse`, `DrawText`, `MeasureText`, `PushClip`, `PopClip`; coordinates are device-independent pixels, `(0,0)` at the view's top left |
 | `Graphics.Primitives.cs` | `Color`, `Point`, `Size`, `Rect`, `TextStyle`, `ViewTheme` (the palette a view draws with, so it matches the GUI in light and dark) |
 | `Graphics.DisplayList.cs` | `DrawOp`, `RecordingGraphics`, `ITextMeasurer`, `TextMetrics`, `DisplayList`: the recorded form |
-| `Graphics.ServiceView.cs` | `ServiceView` (the base class), `IServiceViewProvider`, `ServiceViewInfo`, `ViewGroup`, `IViewHost`, and the input records (`PointerEvent`, `WheelEvent`, `KeyEvent`) |
+| `Graphics.ServiceView.cs` | `ServiceView` (the base class), `IServiceViewProvider`, `ServiceViewInfo`, `ServiceViewSettings`, `ViewGroup`, `IViewHost`, and the input records (`PointerEvent`, `WheelEvent`, `KeyEvent`) |
 | `Graphics.ViewSettings.cs` | a view's settings: `ViewSettingsPage`, `ViewSetting`, `ViewSettingChoice`, `ViewIcon`, `ViewSettingsStore` |
 | `Graphics.ViewSettingsSheet.cs` | `ViewSettingsSheet`: draws a settings page in place of a window's content, the same for every window |
 | `Graphics.Widgets.cs` | `ViewButton` and `ViewText` (trim text to a width): small immediate-mode helpers |
@@ -42,7 +42,8 @@ The protocol messages that carry all this (`openView`, `frame`, `viewInput`, ...
 2. Call `Invalidate()` (safe from any thread) when something changed. For a live view set `RefreshInterval`.
 3. Offer it from the service: register an `IServiceViewProvider` in the service's `AddAlexander...` method, with a view id
    namespaced by service (`ai.usage`, not `usage`). The GUI lists every provider's views under View > Service views and in
-   a command window's Views menu.
+   a command window's Views menu. A view with a `SettingsPage` also gives it in the provider's `ViewSettings`, so the
+   GUI's settings search finds it without opening the view.
 4. `ServiceViewInfo` carries the id, title, description, an `Icon` (a code point of the Segoe MDL2 Assets font; `0` is
    none) and a `ViewGroup` (`System` blue, `Application` grey, `Automation` purple; the colours are the GUI theme's, so a
    view names a group, never a colour).

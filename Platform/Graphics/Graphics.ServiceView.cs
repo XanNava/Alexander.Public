@@ -53,7 +53,14 @@ public interface IServiceViewProvider {
 	IReadOnlyList<ServiceViewInfo> Views { get; }
 
 	ServiceView CreateView(string id, IViewHost host);
+
+	// The gear page of each view that has settings, without opening it: the GUI's settings search lists them
+	// (Core's "settings.views" call). A view with a SettingsPage gives it here too.
+	IReadOnlyList<ServiceViewSettings> ViewSettings => [];
 }
+
+// Key: where ViewSettingsStore keeps the view's values (its SettingsKey).
+public sealed record ServiceViewSettings(string ViewId, ViewSettingsPage Page, string Key);
 
 // A service's custom window. Retained by the GUI, drawn on demand:
 //   Render       - draw the whole view; called whenever it needs repainting.

@@ -7,6 +7,7 @@ using Alexander.Services.Database;
 using Alexander.Services.Desktop;
 using Alexander.Services.Explorer;
 using Alexander.Services.Nightreign;
+using Alexander.Services.PackageScan;
 using Alexander.Services.ToolPacks;
 using Alexander.Shared;
 
@@ -55,6 +56,7 @@ public static class CoreEntryPoint {
 			.AddAlexanderNightreign()
 			.AddAlexanderConnections()
 			.AddAlexanderToolPacks()
+			.AddAlexanderPackageScan()
 			.AddAlexanderCommandHandlers();
 
 		// Registered last, so it's what IOutputWriter resolves to: the

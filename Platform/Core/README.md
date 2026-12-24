@@ -46,7 +46,8 @@ Shell: IDT.HandleInputAsync(line)
   definition didn't mark boolean, is refused with a message rather than ignored.
 - Every command is logged to `%AppData%\Alexander\state\logs.txt` (secret flags redacted) and, with its output, appended
   to `.terminal.log` in the folder it ran in (`TerminalLog`). A folder that can't be written to still runs commands; it
-  just has no log.
+  just has no log. Key and password shapes are hidden in it, past 5 MB it becomes `.terminal.old.log`,
+  `ALEXANDER_TERMINAL_LOG_DAYS` drops old entries and `ALEXANDER_TERMINAL_LOG=off` writes none.
 - File changes made by commands can be undone with `/undo` (`/mkdir`, `/make`, `/rm`, `/copy`, `/move`, `/cd`;
   `UndoHistory`). The history belongs to the generation: a `/rebuild` starts it empty.
 
@@ -63,7 +64,7 @@ Built-in commands: `/help`, `/state`, `/version`, `/pwd`, `/cd`, `/ls`, `/cat`, 
 | Built-in commands | `Core.CoreCommandHandlers.cs`, `Core.FileCommandHandlers.cs`, `Core.LifecycleCommandHandlers.cs` |
 | State | `Core.CurrentFolderState.cs`, `Core.UndoHistory.cs`, `Core.VersionStore.cs`, `Core.TerminalLog.cs`, `Core.SinkOutputWriter.cs` |
 | AI | `Core.AiAsker.cs`, `Core.AiFileTools.cs` (+ `Core.Ai.File.Changes.cs`: making and changing files, running, input), `Core.AiFilePermissions.cs`, `Core.AiCompaction.cs`, `Core.CommandPlanner.cs` |
-| Named calls | `Core.Calls.cs`, `Core.ConnectionCalls.cs`, `Core.DatabaseCalls.cs`, `Core.DesktopCall.cs`, `Core.TerminalGroup.cs` |
+| Named calls | `Core.Calls.cs`, `Core.ConnectionCalls.cs`, `Core.DatabaseCalls.cs`, `Core.DesktopCall.cs`, `Core.TerminalGroup.cs`, `Core.ViewSettingsCall.cs` |
 
 ### State that survives a reload
 
@@ -83,7 +84,8 @@ undo trail are described in `ARCHITECTURE.md` section 4.1.
 
 A panel reaches Core with `Host.CallAsync("area.verb", json)`. The call arrives as an `ICallHandler` (internal, in
 `Core.Calls.cs`), found by `CallDispatcher` by `Name`. It returns JSON, or throws `InvalidOperationException` with a message
-fit to show. Answering now: `calls.list`, `ai.ask`, `ai.step`, `ai.chat`, `ai.budget`, `terminal.group`, `desktop.apps`;
+fit to show. Answering now: `calls.list`, `ai.ask`, `ai.step`, `ai.chat`, `ai.budget`, `terminal.group`, `desktop.apps`,
+`settings.views`;
 the connections calls (`ai.usage`, `router.*`, `net.check`, `pagedata.*`); and the database calls (`db.*`). `calls.list`
 returns whatever is registered right now.
 

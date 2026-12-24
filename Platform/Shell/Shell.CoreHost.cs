@@ -145,7 +145,26 @@ internal sealed class CoreHost : IAsyncDisposable {
 			"PluginLoadContext must share that assembly with Core.";
 	}
 
+	// System.Text.Json remembers every type it has read or written, and a call given no options uses the framework's
+	// own, which live as long as the program: one Core type serialized that way keeps every swapped-out Core loaded.
+	// This clears what it remembers, the way the runtime does for hot reload (there is no public way to).
+	private static void ForgetSerializedTypes() {
+		typeof(System.Text.Json.JsonSerializer).Assembly
+			.GetType("System.Text.Json.JsonSerializerOptionsUpdateHandler")?
+			.GetMethod("ClearCache", BindingFlags.Public | BindingFlags.Static)?
+			.Invoke(null, [null]);
+	}
+
+	// For Alexander.Panels.Test's memory check: what every Core swapped out so far had loaded, held weakly.
+	private static readonly List<List<WeakReference>> retired = [];
+
 	private static async Task UnloadContextAsync(PluginLoadContext context) {
+		if (Environment.GetEnvironmentVariable("ALEXANDER_LEAK_CHECK") == "1") {
+			ReportRetired();
+			retired.Add(WeakAssemblies(context));
+		}
+
+		ForgetSerializedTypes();
 		var weakReference = CreateWeakReference(context);
 
 		for (var attempt = 0; weakReference.IsAlive && attempt < 10; attempt++) {
@@ -153,6 +172,23 @@ internal sealed class CoreHost : IAsyncDisposable {
 			GC.WaitForPendingFinalizers();
 			await Task.Delay(50);
 		}
+	}
+
+	// The Cores swapped out BEFORE this one: by now nothing of the swap refers to them, so one still in memory is
+	// held by something (a leak).
+	private static void ReportRetired() {
+		for (var attempt = 0; attempt < 6; attempt++) {
+			GC.Collect();
+			GC.WaitForPendingFinalizers();
+		}
+
+		var held = retired.Count(core => core.Any(assembly => assembly.IsAlive));
+		Console.Error.WriteLine($"LEAK-CHECK: {held} of {retired.Count} earlier Cores still held; {GC.GetTotalMemory(true) / 1048576} MB managed");
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static List<WeakReference> WeakAssemblies(PluginLoadContext context) {
+		return context.Assemblies.Select(assembly => new WeakReference(assembly)).ToList();
 	}
 
 	[MethodImpl(MethodImplOptions.NoInlining)]

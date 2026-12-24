@@ -8,7 +8,7 @@ and the one place that starts processes. No policy and no references.
 | Project file | `Alexander.Shared.csproj` (net8.0, namespace `Alexander.Shared`) |
 | References | nothing |
 | Level | 1, plumbing |
-| Used by | Core and Services; it is loaded inside Core's load context |
+| Used by | Core and Services; it is loaded inside Core's load context (the GUI compiles `Shared.Router.*.cs` in as links) |
 | Changing it costs | a Core reload (`/rebuild --confirm`, or the Shell's own watcher); in the GUI the Shells also restart by themselves once they are idle |
 
 ## What is in it
@@ -21,6 +21,9 @@ and the one place that starts processes. No policy and no references.
 | `Shared.IOutputWriter.cs` | `IOutputWriter` and `ConsoleOutputWriter` |
 | `Shared.JsonFiles.cs` | `JsonFiles`: read and write JSON files safely |
 | `Shared.ShellCommandRunner.cs` | `ShellCommandRunner`: run a command string, run a file, capture a program's output |
+| `Shared.Router.Registry.cs` | `RouterNames`, `InstanceRegistry`, `InstanceLease`: which Alexander instances run and on which port, one file each in `%AppData%\Alexander\instances` |
+| `Shared.Router.Proxy.cs` | `ReverseProxy`, `RouteOptions`: forwards HTTP on 127.0.0.1 to the instance a request names in `X-Alexander-Instance` |
+| `Shared.Router.FrontDoor.cs` | `FrontDoor`: holds a service's well-known port, and hands it over when the holder closes |
 
 ## AppPaths
 
@@ -55,6 +58,16 @@ them; this class only knows the Core-side ones.
   (anything else runs directly), and both stream output through callbacks as it arrives. `CaptureAsync` returns stdout then
   stderr, with a timeout, for callers that read the output rather than show it. `FindProgram` looks a program up on the
   path. Core's `/exec` and `/run` and the repeat and watch services all go through it.
+
+## Several Alexander at once
+
+`Shared.Router.*.cs` is how more than one Alexander can run on one computer without fighting over ports: every instance listens on a
+port of its own and lists it in the registry, and the *front door* of a service keeps its well-known port and forwards each request
+to the instance named in its `X-Alexander-Instance` header (the only one there is, when none is named). The instance name is
+`ALEXANDER_INSTANCE`, else `main` (`RouterNames.Wanted`). The GUI compiles these files in as links (`Gui.Instance.cs`, `Gui.Link.cs`);
+Services use them for the page reader's receiver. How it works, the answers it gives and what is not behind it: `ARCHITECTURE.md` 7.1.
+`tests\router\Router.Tests.csproj` checks it against fake instances (and a real `HttpListener`) on loopback: build a copy of the
+tree and run it, never in place (`Shared.csproj` leaves `tests\**` out of its own build).
 
 ## Rules
 

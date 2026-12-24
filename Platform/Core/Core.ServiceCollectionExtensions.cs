@@ -52,6 +52,7 @@ internal static class ServiceCollectionExtensions {
 		services.AddSingleton<ICallHandler, ChatCallHandler>();
 		services.AddSingleton<ICallHandler, TerminalGroupCallHandler>();
 		services.AddSingleton<ICallHandler, DesktopCallHandler>();
+		services.AddSingleton<ICallHandler, ViewSettingsCallHandler>();
 		services.AddAlexanderDatabaseCalls();
 		services.AddAlexanderConnectionCalls();
 
