@@ -17,25 +17,44 @@ Core changes, and either runs a console prompt or, with `--host`, talks to the G
 - **Console** (`Shell.Program.cs`): prints the prompt (`<folder> >`), reads a line with `ConsoleLineReader` (completion comes
   from Core's `GetCompletions` on every keystroke), hands it to `IDT.HandleInputAsync`, and acts on the `DtResult`:
   continue, exit, or rebuild.
-- **Host** (`Shell.HostSession.cs`, `--host`): the GUI's command window. Anything written to the console becomes a protocol
+- **Host** (`HostMode\Shell.HostSession.cs`, `--host`): the GUI's command window. Anything written to the console becomes a protocol
   message (a `progress` line until Core is ready, `output` after that). Commands run one at a time on a command lane;
   service views render on their own lane, so a long command never freezes a view. Views live here, next to Core: the GUI
   receives their drawings as display lists and sends input back. Nothing may touch the console before `HostSession` attaches,
   because stdout is the protocol. See `Alexander.Hosting`.
+
+## Folders
+
+Only the entry points and main contracts are loose in this folder. Each folder below has a `README.md` with its
+files, its features and a **Finding things** table. File names did not change when they moved, so a search by name works.
+
+| Folder | What is in it |
+|---|---|
+| [Console](Console/README.md) | the line editor and secret input |
+| [CoreLoading](CoreLoading/README.md) | load, swap and watch Core |
+| [HostMode](HostMode/README.md) | the GUI protocol (`--host`) |
+
+| Looking for | Go to |
+|---|---|
+| entry point, console loop, `/rebuild` | `Shell.Program.cs` (top) |
+
+**Found something while searching?** If you had to search for something and these tables didn't lead you to it,
+add a row where you would have looked first (that folder's `README.md`, under **Finding things**) before you finish:
+the words you searched with, and the file that had the answer. Fix any line that turned out wrong.
 
 ## What is in it
 
 | File | What it does |
 |---|---|
 | `Shell.Program.cs` | entry point, console loop, building Core, `/rebuild` |
-| `Shell.HostSession.cs` | host mode: the protocol, views, `call`/`ask`/`plan` requests, reloading Core by itself |
-| `Shell.Host.Session.Lanes.cs` | the rest of `HostSession`: the command lane, the view lane, writing to the GUI, `ViewHost`, `ForwardingWriter` |
-| `Shell.CoreHost.cs` | `LoadAsync` (build a context, read Core from bytes, find the entry point), `SwapAsync` (load the new, dispose the old, unload its context) |
-| `Shell.PluginLoadContext.cs` | the collectible context; decides which assemblies Core shares with the Shell |
-| `Shell.CoreSourceWatcher.cs` | watches the sources and says when a burst of saves has settled |
-| `Shell.CoreBuildLock.cs` | a lock file so two Shells never run `dotnet build` on Core at the same moment |
-| `Shell.ConsoleCompletion.cs` | the line editor: ghost text, Tab, Right, Up/Down, Shift+Space |
-| `Shell.ConsoleSecret.cs` | reads a secret (an API key) with `*` echo; Esc cancels |
+| `HostMode\Shell.HostSession.cs` | host mode: the protocol, views, `call`/`ask`/`plan` requests, reloading Core by itself |
+| `HostMode\Shell.Host.Session.Lanes.cs` | the rest of `HostSession`: the command lane, the view lane, writing to the GUI, `ViewHost`, `ForwardingWriter` |
+| `CoreLoading\Shell.CoreHost.cs` | `LoadAsync` (build a context, read Core from bytes, find the entry point), `SwapAsync` (load the new, dispose the old, unload its context) |
+| `CoreLoading\Shell.PluginLoadContext.cs` | the collectible context; decides which assemblies Core shares with the Shell |
+| `CoreLoading\Shell.CoreSourceWatcher.cs` | watches the sources and says when a burst of saves has settled |
+| `CoreLoading\Shell.CoreBuildLock.cs` | a lock file so two Shells never run `dotnet build` on Core at the same moment |
+| `Console\Shell.ConsoleCompletion.cs` | the line editor: ghost text, Tab, Right, Up/Down, Shift+Space |
+| `Console\Shell.ConsoleSecret.cs` | reads a secret (an API key) with `*` echo; Esc cancels |
 | `TODO.txt` | one line: shorten `Shell.HostSession` |
 
 ## How Core is found, built and loaded

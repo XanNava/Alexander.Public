@@ -33,7 +33,7 @@ public static class AiServiceCollectionExtensions {
 		services.AddSingleton<IServiceCommandLayer, AiCommandLayer>();
 
 		// The same for its windows: the GUI lists every IServiceViewProvider's
-		// views (View > Service views) - "Claude API usage" here.
+		// views (Will > Habits > Service views) - "Claude API usage" here.
 		services.AddSingleton<Alexander.Graphics.IServiceViewProvider, AiViewProvider>();
 
 		return services;

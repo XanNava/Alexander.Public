@@ -4,7 +4,7 @@ using Alexander.Graphics;
 
 namespace Alexander.Services.Nightreign;
 
-// The module's tab (View > Service views, or a command window's Views).
+// The module's tab (Will > Habits > Service views, or a command window's Views).
 internal sealed class GameEventViewProvider(IGameEvents events, IRecordingEncoder encoder) : IServiceViewProvider {
 	public const string ViewId = "nightreign.events";
 

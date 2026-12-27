@@ -38,6 +38,8 @@ namespace Alexander.Services.Database;
 //   db.matches       {file, table, id, field, other, otherField, limit?} -> {table, total, canAdd, value, rows, labels}
 //   db.query         {file, sql, limit?}                 -> {kind, columns, rows, sources, message, ...}
 //   db.search        {file, q, tables?, limit?}          -> {total, hits, facets, warnings}
+//   db.row.history   {file, table, id}                   -> {versions:[{v, at, op, values}]}, oldest first (Database.History.cs)
+//   db.changes       {file, since?}                      -> {version, whole, changes:[{v, at, table, id, op, values}]}
 public sealed partial class DatabaseService {
 	public static IReadOnlyList<string> CallNames { get; } = [
 		"db.info", "db.list", "db.new", "db.load", "db.saveas", "db.save",
@@ -45,7 +47,7 @@ public sealed partial class DatabaseService {
 		"db.column.add", "db.column.alter", "db.column.drop",
 		"db.rows", "db.row.add", "db.row.update", "db.row.delete",
 		"db.key.add", "db.key.remove", "db.attach.add", "db.attach.remove", "db.matches",
-		"db.labels", "db.links", "db.query", "db.search"
+		"db.labels", "db.links", "db.query", "db.search", "db.row.history", "db.changes"
 	];
 
 	private const int DefaultPage = 100;
@@ -157,6 +159,12 @@ public sealed partial class DatabaseService {
 
 			case "db.search":
 				return Search(file, payload);
+
+			case "db.row.history":
+				return RowHistory(file, payload);
+
+			case "db.changes":
+				return ChangesSince(file, payload);
 		}
 
 		throw new DatabaseException($"There's no database call named '{name}'.");

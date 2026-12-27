@@ -31,3 +31,12 @@ Each project has a `README.md` beside its code.
 | Services (AI, automation, Explorer, tool packs, database, connections, game watcher) | [Services](Services/README.md) |
 
 The GUI and its projects are in the `Alexander.GUI` repository.
+
+## Finding things
+
+Larger projects keep their source in topic folders, each with a `README.md` (files, features, **Finding things**);
+the project's own `README.md` lists its folders.
+
+**Found something while searching?** If you had to search for something and these tables didn't lead you to it,
+add a row where you would have looked first (that folder's `README.md`, under **Finding things**) before you finish:
+the words you searched with, and the file that had the answer. Fix any line that turned out wrong.

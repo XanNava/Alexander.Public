@@ -348,10 +348,12 @@ public sealed partial class DatabaseService(string root) {
 			var db = Fresh(path, entry);
 
 			try {
+				var before = Snapshot(db);
 				var result = action(db);
 				DbKeys.Prune(db);
 				db.Modified = DateTime.UtcNow;
 				Store(path, db, entry);
+				RecordChanges(path, before, db);
 				return result;
 			}
 			catch {
@@ -375,6 +377,7 @@ public sealed partial class DatabaseService(string root) {
 
 			var title = string.IsNullOrWhiteSpace(name) ? Path.GetFileNameWithoutExtension(path) : name.Trim();
 			Store(path, sample ? DbSample.Build(title) : new DbDatabase { Name = title }, entry);
+			ResetHistory(path);
 			return path;
 		}
 	}
@@ -413,6 +416,7 @@ public sealed partial class DatabaseService(string root) {
 
 			db.Modified = DateTime.UtcNow;
 			Store(path, db, entry);
+			ResetHistory(path);
 			return (path, true);
 		}
 	}
@@ -436,6 +440,7 @@ public sealed partial class DatabaseService(string root) {
 			}
 
 			Store(target, DbFile.Parse(Encoding.UTF8.GetString(bytes)), entry);
+			ResetHistory(target);
 			return target;
 		}
 	}

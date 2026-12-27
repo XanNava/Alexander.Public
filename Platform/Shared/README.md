@@ -11,6 +11,23 @@ and the one place that starts processes. No policy and no references.
 | Used by | Core and Services; it is loaded inside Core's load context (the GUI compiles `Shared.Router.*.cs` in as links) |
 | Changing it costs | a Core reload (`/rebuild --confirm`, or the Shell's own watcher); in the GUI the Shells also restart by themselves once they are idle |
 
+## Folders
+
+Only the entry points and main contracts are loose in this folder. Each folder below has a `README.md` with its
+files, its features and a **Finding things** table. File names did not change when they moved, so a search by name works.
+
+| Folder | What is in it |
+|---|---|
+| [Router](Router/README.md) | several Alexander at once: registry, proxy, front door |
+
+| Looking for | Go to |
+|---|---|
+| paths, state, JSON files, logging, running a program | the `Shared.*.cs` files at the top |
+
+**Found something while searching?** If you had to search for something and these tables didn't lead you to it,
+add a row where you would have looked first (that folder's `README.md`, under **Finding things**) before you finish:
+the words you searched with, and the file that had the answer. Fix any line that turned out wrong.
+
 ## What is in it
 
 | File | What it holds |
@@ -21,9 +38,9 @@ and the one place that starts processes. No policy and no references.
 | `Shared.IOutputWriter.cs` | `IOutputWriter` and `ConsoleOutputWriter` |
 | `Shared.JsonFiles.cs` | `JsonFiles`: read and write JSON files safely |
 | `Shared.ShellCommandRunner.cs` | `ShellCommandRunner`: run a command string, run a file, capture a program's output |
-| `Shared.Router.Registry.cs` | `RouterNames`, `InstanceRegistry`, `InstanceLease`: which Alexander instances run and on which port, one file each in `%AppData%\Alexander\instances` |
-| `Shared.Router.Proxy.cs` | `ReverseProxy`, `RouteOptions`: forwards HTTP on 127.0.0.1 to the instance a request names in `X-Alexander-Instance` |
-| `Shared.Router.FrontDoor.cs` | `FrontDoor`: holds a service's well-known port, and hands it over when the holder closes |
+| `Router\Shared.Router.Registry.cs` | `RouterNames`, `InstanceRegistry`, `InstanceLease`: which Alexander instances run and on which port, one file each in `%AppData%\Alexander\instances` |
+| `Router\Shared.Router.Proxy.cs` | `ReverseProxy`, `RouteOptions`: forwards HTTP on 127.0.0.1 to the instance a request names in `X-Alexander-Instance` |
+| `Router\Shared.Router.FrontDoor.cs` | `FrontDoor`: holds a service's well-known port, and hands it over when the holder closes |
 
 ## AppPaths
 

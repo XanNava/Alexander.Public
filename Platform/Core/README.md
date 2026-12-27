@@ -53,18 +53,39 @@ Shell: IDT.HandleInputAsync(line)
 
 Built-in commands: `/help`, `/state`, `/version`, `/pwd`, `/cd`, `/ls`, `/cat`, `/make`, `/mkdir`, `/rm`, `/copy`,
 `/move`, `/undo`, `/run`, `/exec`, `/rebuild`, `/exit`, `/quit`. The service layers add `/ai`, `/service`, `/explorer`,
-`/tool` and others. `Core.CommandCatalog.cs` is the list; `/help` prints it.
+`/tool` and others. `Commands\Core.CommandCatalog.cs` is the list; `/help` prints it.
+
+## Folders
+
+Only the entry points and main contracts are loose in this folder. Each folder below has a `README.md` with its
+files, its features and a **Finding things** table. File names did not change when they moved, so a search by name works.
+
+| Folder | What is in it |
+|---|---|
+| [AI](AI/README.md) | AI steps, file tools, permissions, compaction, the command planner |
+| [Calls](Calls/README.md) | named calls for panels (`ai.*`, `db.*`, connections, desktop) |
+| [Commands](Commands/README.md) | routing, parsing, the catalog, built-in commands |
+| [State](State/README.md) | active layer, current folder, undo history, version |
+| [Terminal](Terminal/README.md) | `?` system commands, `.terminal.log`, output to the GUI |
+
+| Looking for | Go to |
+|---|---|
+| how Core is built up, what is registered | `Core.CoreEntryPoint.cs`, `Core.ServiceCollectionExtensions.cs` (top) |
+
+**Found something while searching?** If you had to search for something and these tables didn't lead you to it,
+add a row where you would have looked first (that folder's `README.md`, under **Finding things**) before you finish:
+the words you searched with, and the file that had the answer. Fix any line that turned out wrong.
 
 ## What is in it
 
 | Area | Files |
 |---|---|
 | Wiring | `Core.CoreEntryPoint.cs`, `Core.ServiceCollectionExtensions.cs`, `(Core.GlobalUsings).cs` |
-| Input path | `Core.CommandLayer.cs`, `Core.CommandDispatcher.cs`, `Core.CommandCatalog.cs` (with `CommandSections`), `Core.CommandTrie.cs` (completion), `Core.ICommandHandler.cs`, `Core.ServiceLayerHandler.cs`, `Core.ActiveLayerState.cs`, `Core.SystemShell.cs` |
-| Built-in commands | `Core.CoreCommandHandlers.cs`, `Core.FileCommandHandlers.cs`, `Core.LifecycleCommandHandlers.cs` |
-| State | `Core.CurrentFolderState.cs`, `Core.UndoHistory.cs`, `Core.VersionStore.cs`, `Core.TerminalLog.cs`, `Core.SinkOutputWriter.cs` |
-| AI | `Core.AiAsker.cs`, `Core.AiFileTools.cs` (+ `Core.Ai.File.Changes.cs`: making and changing files, running, input), `Core.AiFilePermissions.cs`, `Core.AiCompaction.cs`, `Core.CommandPlanner.cs` |
-| Named calls | `Core.Calls.cs`, `Core.ConnectionCalls.cs`, `Core.DatabaseCalls.cs`, `Core.DesktopCall.cs`, `Core.TerminalGroup.cs`, `Core.ViewSettingsCall.cs` |
+| Input path | `Commands\Core.CommandLayer.cs`, `Commands\Core.CommandDispatcher.cs`, `Commands\Core.CommandCatalog.cs` (with `CommandSections`), `Commands\Core.CommandTrie.cs` (completion), `Commands\Core.ICommandHandler.cs`, `Commands\Core.ServiceLayerHandler.cs`, `State\Core.ActiveLayerState.cs`, `Terminal\Core.SystemShell.cs` |
+| Built-in commands | `Commands\Core.CoreCommandHandlers.cs`, `Commands\Core.FileCommandHandlers.cs`, `Commands\Core.LifecycleCommandHandlers.cs` |
+| State | `State\Core.CurrentFolderState.cs`, `State\Core.UndoHistory.cs`, `State\Core.VersionStore.cs`, `Terminal\Core.TerminalLog.cs`, `Terminal\Core.SinkOutputWriter.cs` |
+| AI | `AI\Core.AiAsker.cs`, `AI\Core.AiFileTools.cs` (+ `AI\Core.Ai.File.Changes.cs`: making and changing files, running, input), `AI\Core.AiFilePermissions.cs`, `AI\Core.AiCompaction.cs`, `AI\Core.CommandPlanner.cs` |
+| Named calls | `Calls\Core.Calls.cs`, `Calls\Core.ConnectionCalls.cs`, `Calls\Core.DatabaseCalls.cs`, `Calls\Core.DesktopCall.cs`, `Calls\Core.TerminalGroup.cs`, `Calls\Core.ViewSettingsCall.cs` |
 
 ### State that survives a reload
 
@@ -83,7 +104,7 @@ undo trail are described in `ARCHITECTURE.md` section 4.1.
 ## Named calls
 
 A panel reaches Core with `Host.CallAsync("area.verb", json)`. The call arrives as an `ICallHandler` (internal, in
-`Core.Calls.cs`), found by `CallDispatcher` by `Name`. It returns JSON, or throws `InvalidOperationException` with a message
+`Calls\Core.Calls.cs`), found by `CallDispatcher` by `Name`. It returns JSON, or throws `InvalidOperationException` with a message
 fit to show. Answering now: `calls.list`, `ai.ask`, `ai.step`, `ai.chat`, `ai.budget`, `terminal.group`, `desktop.apps`,
 `settings.views`;
 the connections calls (`ai.usage`, `router.*`, `net.check`, `pagedata.*`); and the database calls (`db.*`). `calls.list`

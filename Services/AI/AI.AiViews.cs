@@ -3,7 +3,7 @@ using Alexander.Graphics;
 namespace Alexander.Services.AI;
 
 // The AI service's windows (service views). The GUI finds them like any
-// service's - View > Service views, and a command window's Views menu -
+// service's - Will > Habits > Service views, and a command window's Views menu -
 // so another AI package adds its own the same way: an IServiceViewProvider
 // registered in its AddAlexander... with "ai.*" ids. Here, one usage window
 // per provider: a line in Usage adds another (e.g. OpenAI).

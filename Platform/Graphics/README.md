@@ -41,7 +41,7 @@ The protocol messages that carry all this (`openView`, `frame`, `viewInput`, ...
    fields, and hit-test them in `OnPointerDown`.
 2. Call `Invalidate()` (safe from any thread) when something changed. For a live view set `RefreshInterval`.
 3. Offer it from the service: register an `IServiceViewProvider` in the service's `AddAlexander...` method, with a view id
-   namespaced by service (`ai.usage`, not `usage`). The GUI lists every provider's views under View > Service views and in
+   namespaced by service (`ai.usage`, not `usage`). The GUI lists every provider's views under Will > Habits > Service views and in
    a command window's Views menu. A view with a `SettingsPage` also gives it in the provider's `ViewSettings`, so the
    GUI's settings search finds it without opening the view.
 4. `ServiceViewInfo` carries the id, title, description, an `Icon` (a code point of the Segoe MDL2 Assets font; `0` is

@@ -53,3 +53,41 @@ Files live in `%APPDATA%\ExplorerManager\`: `config.json` (rules, reread on ever
 ```
 
 The longest matching root wins, so `ClientX` overrides `Projects` for its own subfolders.
+
+## In Alexander
+
+In Alexander this folder is the `/explorer` service: it opens folders in File Explorer by per-group rules (Windows).
+
+Part of `Alexander.Service` (one project for all services): a save restarts the Shells once they are idle. Overview of every service: `..\README.md`.
+
+### Features
+
+- `/explorer open`, `list`, `groups`, `group add`, `group remove`, `default`, `track`
+- Focus a tab, open a new tab, navigate a tab or open a window
+- Shell COM calls kept on one STA thread
+
+### Files
+
+| File | What is in it |
+|---|---|
+| `Explorer.ExplorerCommandLayer.cs` | the `/explorer` commands |
+| `Explorer.ExplorerManager.cs` | the decision: `Open`, `List` |
+| `Explorer.ExplorerShell.cs` | windows and tabs through Shell COM |
+| `Explorer.ExplorerHost.cs` | `ExplorerHost`: the STA thread, tracking |
+| `Explorer.Config.cs` | rules and state: `config.json`, `state.json` |
+| `Explorer.Native.cs` | user32 and COM interfaces |
+| `Explorer.ServiceCollectionExtensions.cs` | `AddAlexanderExplorer` |
+
+### Finding things
+
+| Looking for | Go to |
+|---|---|
+| which window a folder opens in | `Explorer.Config.cs` (`Resolve`), `Explorer.ExplorerManager.cs` |
+| a tab is not found or not focused | `Explorer.ExplorerShell.cs` |
+| the standalone app's build and use | the top of this README |
+
+### Found something while searching?
+
+If you had to search for something that belongs here and the tables above didn't lead you to it, add a row to
+**Finding things** before you finish: the words you searched with, and the file (and member) that had the answer.
+Fix any line here that turned out wrong, and add a row to **Files** for a new file.

@@ -70,4 +70,4 @@ Prefer not to. A new capability is a Core call (`call`), not a new message type.
 
 1. add its name to `HostMessageTypes` and any fields to `HostMessage` (optional, with defaults);
 2. handle it in the Shell (`Shell.HostSession.cs`) and send or handle it in the GUI (`Gui.ShellSession.cs`);
-3. build both: the Shells restart by themselves, the GUI needs View > Panels > Rebuild and restart GUI.
+3. build both: the Shells restart by themselves, the GUI needs Self > Renewal > Rebuild and restart GUI.

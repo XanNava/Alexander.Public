@@ -17,6 +17,8 @@ service. Core loads it and each service plugs itself in through one DI extension
 
 ## The services
 
+Each folder has its own `README.md` with its features, a file table and **Finding things**: read that before searching a folder.
+
 | Folder | Namespace | Command layer | Registered by | What it is |
 |---|---|---|---|---|
 | `AI\` | `Services.AI` | `/ai` | `AddAlexanderAi` | AI clients, limits and spending; usage windows |
@@ -103,6 +105,7 @@ A database in one file (`.adb`, JSON): tables, rows with ids, and references bet
 | `Database.Search.cs` | scored text search over every table (phrases, `column:value`, ranges, wildcards, fuzzy) |
 | `Database.Keys.cs` | key links (two fields that match) and attachments (a table shown under one row) |
 | `Database.Calls.cs` | the call surface: JSON in, JSON out, every call takes `file` |
+| `Database.History.cs` | row versions: `<file>.history`, one changed row a line; `db.row.history` and `db.changes {since}` read it (4 MB at most) |
 | `Database.Sample.cs` | the demo shop used by `db.new` with `sample` |
 
 Every Shell shares a lock when it writes, and re-reads a file another Shell changed. The panel keeps nothing but what it
@@ -138,7 +141,7 @@ section 6.4.
 
 `/package scan|install|trust|list|remove --path=<package folder>`. The GUI builds and loads a panel package only when
 `trust.json` in the registration folder (`%AppData%\Alexander\packages`) lists its folder as trusted, or holds an approval
-whose fingerprint matches the files (`Alexander.Gui\Gui.PackageTrust.cs`: a copy of the listing and fingerprint in
+whose fingerprint matches the files (`Alexander.Gui\HotLoading\Gui.PackageTrust.cs`: a copy of the listing and fingerprint in
 `PackageScan.Files.cs` - change both).
 
 - `install` runs the rules (`PackageScan.Rules.cs`), then sends the source to the default AI client (it costs money). A
@@ -163,3 +166,9 @@ whose fingerprint matches the files (`Alexander.Gui\Gui.PackageTrust.cs`: a copy
 - Nothing may outlive its Core generation: a service stopped by a reload must dispose its threads, timers and watchers.
 - Explorer, Desktop, Nightreign and the key encryption (DPAPI) are Windows only; the assembly itself targets plain net8.0
   and loads everywhere.
+
+## Found something while searching?
+
+If you had to search for something here and this README didn't lead you to it, add a line where you would have looked
+first (the folder or service it belongs to) before you finish: the words you searched with, and the file that had
+the answer. Fix any line that turned out wrong.

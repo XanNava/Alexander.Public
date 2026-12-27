@@ -19,6 +19,25 @@ type on both sides of that boundary only if both sides get it from the same plac
 Shell's copy of `Alexander.Contracts` (and `Alexander.Graphics`) instead of loading a second one. That is why the assembly
 name must stay `Alexander.Contracts`: the Shell shares it by name.
 
+## Folders
+
+Only the entry points and main contracts are loose in this folder. Each folder below has a `README.md` with its
+files, its features and a **Finding things** table. File names did not change when they moved, so a search by name works.
+
+| Folder | What is in it |
+|---|---|
+| [Core](Core/README.md) | what a Core generation offers its host |
+| [Commands](Commands/README.md) | what a service implements to add commands |
+| [AI](AI/README.md) | the AI requests a host can make |
+
+| Looking for | Go to |
+|---|---|
+| a Core generation as a whole | `IDT.cs` (top) |
+
+**Found something while searching?** If you had to search for something and these tables didn't lead you to it,
+add a row where you would have looked first (that folder's `README.md`, under **Finding things**) before you finish:
+the words you searched with, and the file that had the answer. Fix any line that turned out wrong.
+
 ## What is in it
 
 Two namespaces live in the one assembly. Files start with `IDT.`.
@@ -26,20 +45,20 @@ Two namespaces live in the one assembly. Files start with `IDT.`.
 | File | Namespace | What it holds |
 |---|---|---|
 | `IDT.cs` | `Alexander.Contracts` | `IDT`: a Core generation, `ICoreLifecycle` plus `ICoreInteraction` |
-| `IDT.ICoreLifecycle.cs` | `Alexander.Contracts` | `StartAsync` (called once after a load, also after a reload) and `IAsyncDisposable` |
-| `IDT.ICoreInteraction.cs` | `Alexander.Contracts` | `PromptLabel`, `GetCompletions(input)` (synchronous, called on every keystroke), `HandleInputAsync(line)` |
-| `IDT.DtResult.cs` | `Alexander.Contracts` | `DtAction` (`Continue`, `Exit`, `Rebuild`) and `DtResult` with its three factory methods |
-| `IDT.ICoreCalls.cs` | `Alexander.Contracts` | named calls: `CallNames`, `CallAsync(name, payloadJson)`, JSON in and out |
-| `IDT.ISessionInfo.cs` | `Alexander.Contracts` | `CurrentFolder` and `ActiveLayer`, read-only, for a host to show and save |
-| `IDT.IServiceWorkerSource.cs` | `Alexander.Contracts` | `ServiceWorkerInfo` and `IServiceWorkerSource`: the running folder workers |
-| `IDT.IAiAsker.cs` | `Alexander.Contracts` | `AskAsync` (one AI request for a Worker's AI step) and `AiAnswer` |
-| `IDT.ICommandPlanner.cs` | `Alexander.Contracts` | `DescribeAsync` / `PlanAsync` and the plan records (`PlannerInfo`, `CommandPlan`, ...) |
-| `IDT.IOutputSink.cs` | `Alexander.Contracts` | `IOutputSink` (where a non-console host gets output) and `IGroupOutputSink` (a heading with lines under it) |
-| `IDT.IServiceCommandLayer.cs` | `Alexander.Services.Contracts` | what a service implements to appear as `/<name> ...` |
-| `IDT.CommandDefinition.cs` | `Alexander.Services.Contracts` | `CommandDefinition` and `CommandFlag`: what `/help`, flag checks and completion read |
-| `IDT.ParsedCommand.cs` | `Alexander.Services.Contracts` | `ParsedCommand` (text, flags, bare flags), `ParsedCommand.From(line)`, `CommandValidationException` |
-| `IDT.ICurrentFolder.cs` | `Alexander.Services.Contracts` | the current folder, read-only, with `Resolve(path)` |
-| `IDT.SecretFlags.cs` | `Alexander.Services.Contracts` | `Redact`, `NeedsPrompt`, `Fill` for `--api-key` |
+| `Core\IDT.ICoreLifecycle.cs` | `Alexander.Contracts` | `StartAsync` (called once after a load, also after a reload) and `IAsyncDisposable` |
+| `Core\IDT.ICoreInteraction.cs` | `Alexander.Contracts` | `PromptLabel`, `GetCompletions(input)` (synchronous, called on every keystroke), `HandleInputAsync(line)` |
+| `Core\IDT.DtResult.cs` | `Alexander.Contracts` | `DtAction` (`Continue`, `Exit`, `Rebuild`) and `DtResult` with its three factory methods |
+| `Core\IDT.ICoreCalls.cs` | `Alexander.Contracts` | named calls: `CallNames`, `CallAsync(name, payloadJson)`, JSON in and out |
+| `Core\IDT.ISessionInfo.cs` | `Alexander.Contracts` | `CurrentFolder` and `ActiveLayer`, read-only, for a host to show and save |
+| `Core\IDT.IServiceWorkerSource.cs` | `Alexander.Contracts` | `ServiceWorkerInfo` and `IServiceWorkerSource`: the running folder workers |
+| `AI\IDT.IAiAsker.cs` | `Alexander.Contracts` | `AskAsync` (one AI request for a Worker's AI step) and `AiAnswer` |
+| `AI\IDT.ICommandPlanner.cs` | `Alexander.Contracts` | `DescribeAsync` / `PlanAsync` and the plan records (`PlannerInfo`, `CommandPlan`, ...) |
+| `Core\IDT.IOutputSink.cs` | `Alexander.Contracts` | `IOutputSink` (where a non-console host gets output) and `IGroupOutputSink` (a heading with lines under it) |
+| `Commands\IDT.IServiceCommandLayer.cs` | `Alexander.Services.Contracts` | what a service implements to appear as `/<name> ...` |
+| `Commands\IDT.CommandDefinition.cs` | `Alexander.Services.Contracts` | `CommandDefinition` and `CommandFlag`: what `/help`, flag checks and completion read |
+| `Commands\IDT.ParsedCommand.cs` | `Alexander.Services.Contracts` | `ParsedCommand` (text, flags, bare flags), `ParsedCommand.From(line)`, `CommandValidationException` |
+| `Commands\IDT.ICurrentFolder.cs` | `Alexander.Services.Contracts` | the current folder, read-only, with `Resolve(path)` |
+| `Commands\IDT.SecretFlags.cs` | `Alexander.Services.Contracts` | `Redact`, `NeedsPrompt`, `Fill` for `--api-key` |
 
 ## How the pieces are found
 
