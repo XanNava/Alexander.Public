@@ -1,5 +1,7 @@
 # Alexander
 
+**Download coming soon.**
+
 > **⚠️ Read the license before you use this software.**
 >
 > Alexander is **proprietary, source-available software, not open source.** Using it
